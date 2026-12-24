@@ -733,7 +733,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
         <label class="upload-box" style="margin-top:12px">
           <input type="file" id="receiptFile" accept="image/*" style="display:none">
           <b>📸 ارفع صورة التحويل (تصلنا فوراً)</b>
-          <div style="color:var(--muted);font-size:.76rem;margin-top:2px">يتم إرسال الصورة مع رقم الطلب ومعلومات الجهاز الأساسية لتأكيد الدفع.</div>
+          <div style="color:var(--muted);font-size:.76rem;margin-top:2px">صورة التحويل وتفاصيل الطلب بتتبعت لإيميل المتجر لتأكيد الدفع.</div>
           <img id="receiptPreview" alt="معاينة صورة التحويل">
         </label>
         <button type="button" class="btn" id="uploadTgBtn" style="margin-top:8px">إرسال صورة التحويل للمتجر 📤</button>
@@ -1216,7 +1216,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
     orders.unshift({ code:currentCode, date:new Date().toLocaleDateString("ar-EG"), total:activeTotal(), pid, method:document.querySelector("input[name=m]:checked").value, summary:activeItems().map(x=>x.name+(x.qty>1?" ×"+x.qty:"")).join(" + "), msg, status:"تم تجهيز الطلب" });
     orders = orders.slice(0, 30); save("ds3_orders", orders); toast("تم حفظ الطلب برقم " + currentCode);
   };
-  // Netlify Function screenshot upload to Telegram Bot
+  // Screenshot upload to the store email
   let selectedReceipt = null;
   const rfInput = $("receiptFile");
   if(rfInput){
@@ -1247,22 +1247,16 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
       st.textContent = "جاري إرسال الصورة...";
       try{
         const b64 = await new Promise((res, rej) => {
-          const fr = new FileReader();
-          fr.onload = () => res(String(fr.result).split(",")[1] || "");
-          fr.onerror = rej;
-          fr.readAsDataURL(selectedReceipt);
+          const u = URL.createObjectURL(selectedReceipt), i = new Image();
+          i.onload = () => { const k = Math.min(1, 1400/Math.max(i.width,i.height)), c = document.createElement("canvas"); c.width = i.width*k; c.height = i.height*k;
+            c.getContext("2d").drawImage(i,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg",0.8).split(",")[1]); };
+          i.onerror = rej; i.src = u;
         });
-        const resp = await fetch("/.netlify/functions/upload", {
+        const resp = await fetch("https://script.google.com/macros/s/AKfycbyZrglFFrMUKDDwnHn7PYKqr2GCXjVakff045-lSBFZNeXaZ634dTAs5kQb_Eg-fNV4/exec", {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({
-            caption: buildMsg(),
-            photoBase64: b64,
-            mimeType: selectedReceipt.type || "image/jpeg",
-            fileName: selectedReceipt.name || "receipt.jpg"
-          })
+          body: JSON.stringify({ img: b64, order: ("ID: " + pid + "\n" + buildMsg()) })
         });
-        if(!resp.ok) throw new Error("HTTP " + resp.status);
+        if((await resp.text()).trim() !== "ok") throw new Error("not sent");
         st.style.color = "#4ade80";
         st.textContent = "تم إرسال صورة التحويل بنجاح ✅ يمكنك الآن تأكيد الطلب على واتساب.";
         toast("تم إرسال الصورة ✅");
