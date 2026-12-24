@@ -55,6 +55,13 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h2{border-inline-start:5px solid var(--neon);padding-inline-start:12px}
 .note{margin-top:20px;background:var(--panel);border:1px dashed var(--neon);border-radius:12px;padding:12px;text-align:center;font-weight:700}
 </style>
+<meta name="theme-color" content="#030a03">
+<link rel="manifest" href="/Store/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/Store/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dark Store">
 </head>
 <body>
 <nav><b>DARK STORE</b><a href="#home">الرئيسية</a><a href="#games">اختار لعبتك</a><a href="#video">فيديو الضمان</a><a href="#pay">التحويل</a></nav>
@@ -152,6 +159,13 @@ document.getElementById("dial").onclick=function(e){
 var i=document.getElementById("amount"),v=parseInt(i.value,10);
 if(!(v>0)){e.preventDefault();i.value="";i.placeholder="اكتب المبلغ الأول";i.focus();return}
 this.href="tel:*9*7*01034562547*"+v+"%23";};
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Store/sw.js").catch(console.error);
+  });
+}
 </script>
 </body>
 </html>

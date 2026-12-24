@@ -1,0 +1,16 @@
+{
+  "id": "/Store/",
+  "name": "Dark Store | شحن جواهر فري فاير",
+  "short_name": "Dark Store",
+  "description": "متجر Dark Store لشحن جواهر فري فاير",
+  "start_url": "/Store/",
+  "scope": "/Store/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030a03",
+  "theme_color": "#030a03",
+  "icons": [
+    {"src": "/Store/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/Store/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
