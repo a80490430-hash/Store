@@ -705,23 +705,22 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
     </div>
   </section>
 
-  <!-- CHECKOUT + INVOICE + ORDER CODE -->
+  <!-- CHECKOUT -->
   <section class="page" id="checkout">
-    <div class="page-head"><h2>إتمام الطلب 🧾</h2><a class="back-btn" href="#home">متابعة التسوق ›</a><p>بيانات بسيطة وسريعة، وسيتم إنشاء رقم تتبع وفاتورة PNG رسمية لطلبك.</p></div>
-    <div class="steps"><div class="step on">1. الباقة</div><div class="step on">2. الـID</div><div class="step on">3. الدفع</div><div class="step">4. واتساب</div></div>
+    <div class="page-head">
+      <h2>تأكيد الطلب 🧾</h2>
+      <a class="back-btn" href="#home">رجوع ›</a>
+      <p>اكتب رقم حسابك، حوّل المبلغ، ثم أرسل الطلب على واتساب.</p>
+    </div>
+    <div class="steps"><div class="step on">1. الباقة</div><div class="step on">2. الـID</div><div class="step on">3. التحويل</div><div class="step">4. واتساب</div></div>
     <div class="co-grid">
       <div class="panel">
-        <h3 style="font-weight:900;margin-bottom:6px">1. ID حسابك داخل اللعبة</h3>
-        <input id="pid" maxlength="30" class="field" dir="ltr" autocomplete="off" placeholder="اكتب ID الحساب فقط" style="text-align:center">
-        <div id="idHint" style="font-size:.76rem;color:#fde68a;margin-top:4px">🔒 لا تكتب أي كلمة مرور أو كود تحقق أبداً.</div>
+        <h3 style="font-weight:900;margin-bottom:6px">1. اكتب رقم حسابك (ID)</h3>
+        <input id="pid" maxlength="30" class="field" dir="ltr" autocomplete="off" placeholder="اكتب الـID فقط" style="text-align:center">
+        <div id="idHint" style="font-size:.78rem;color:#fde68a;margin-top:5px">🔒 لا تكتب أي كلمة مرور أو كود.</div>
         <div class="saved-ids" id="savedIdsBox"></div>
 
-        <h3 style="font-weight:900;margin:14px 0 6px">بيانات التحويل (اختياري)</h3>
-        <input id="psender" maxlength="30" class="field" dir="ltr" placeholder="رقم المحفظة / اسم حساب التحويل" style="margin-bottom:8px;text-align:center">
-        <input id="pref" maxlength="40" class="field" dir="ltr" placeholder="الرقم المرجعي للتحويل" style="margin-bottom:8px;text-align:center">
-        <input id="pnote" maxlength="80" class="field" placeholder="ملاحظة إضافية (سيرفر / اسم الحساب)">
-
-        <h3 style="font-weight:900;margin:14px 0 6px">2. طريقة الدفع</h3>
+        <h3 style="font-weight:900;margin:16px 0 6px">2. اختر طريقة الدفع</h3>
         <div class="pay-opts" id="payMethods">
           <label class="pay-opt on"><input type="radio" name="m" value="فودافون كاش" checked> فودافون كاش</label>
           <label class="pay-opt"><input type="radio" name="m" value="إنستاباي"> إنستاباي</label>
@@ -729,24 +728,25 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
         <a class="btn vf" id="paynow" href="#pay"></a>
         <div style="text-align:center;margin-top:8px">
           <span class="copy-pill" id="payto"></span>
-          <button type="button" class="btn alt copy-btn" id="copyPayTo" data-copy="01034562547">📋 نسخ بيانات التحويل</button>
+          <button type="button" class="btn alt copy-btn" id="copyPayTo" data-copy="01034562547">📋 نسخ الرقم</button>
         </div>
-
-        <label class="upload-box">
+        <label class="upload-box" style="margin-top:12px">
           <input type="file" id="receiptFile" accept="image/*" style="display:none">
-          <b>📎 معاينة سكرين التحويل (محلياً على جهازك فقط)</b>
-          <div style="color:var(--muted);font-size:.76rem">أرفقها يدوياً داخل محادثة واتساب</div>
-          <img id="receiptPreview" alt="معاينة سكرين التحويل">
+          <b>📸 ارفع صورة التحويل (تصلنا فوراً)</b>
+          <div style="color:var(--muted);font-size:.76rem;margin-top:2px">يتم إرسال الصورة مع رقم الطلب ومعلومات الجهاز الأساسية لتأكيد الدفع.</div>
+          <img id="receiptPreview" alt="معاينة صورة التحويل">
         </label>
+        <button type="button" class="btn" id="uploadTgBtn" style="margin-top:8px">إرسال صورة التحويل للمتجر 📤</button>
+        <p id="uploadStatus" style="font-size:.82rem;text-align:center;margin-top:6px;min-height:1.1em"></p>
       </div>
 
       <div class="panel">
-        <div class="flex-b" style="margin-bottom:8px"><h3 style="font-weight:900">ملخص الطلب</h3><span id="orderCodePill" class="p-badge"></span></div>
+        <div class="flex-b" style="margin-bottom:8px"><h3 style="font-weight:900">ملخص طلبك</h3><span id="orderCodePill" class="p-badge"></span></div>
         <div id="checkoutItems"></div>
-        <div class="sum-tot"><span>الإجمالي</span><span id="checkoutTotal">0 ج</span></div>
-        <a class="btn wa" id="send" href="#checkout" style="margin-top:14px">أرسل الطلب عبر واتساب ✅</a>
-        <button type="button" class="btn" id="downloadInvoiceBtn" style="margin-top:8px">🧾 تحميل الفاتورة PNG</button>
-        <button type="button" class="btn alt" id="copyOrderMsg" style="margin-top:8px">📄 نسخ رسالة الطلب</button>
+        <div class="sum-tot"><span>المطلوب دفعه</span><span id="checkoutTotal">0 ج</span></div>
+        <a class="btn wa" id="send" href="#checkout" style="margin-top:14px">إرسال الطلب على واتساب ✅</a>
+        <button type="button" class="btn alt" id="copyOrderMsg" style="margin-top:8px">نسخ رسالة الطلب</button>
+        <button type="button" class="btn alt" id="downloadInvoiceBtn" style="margin-top:8px">تحميل فاتورة PNG</button>
         <p class="err-msg" id="err" role="alert"></p>
       </div>
     </div>
@@ -922,8 +922,12 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
         {id:"ff-520",name:"520 💎 جوهرة",price:260,unit:520,u:"جوهرة"},
         {id:"ff-1060",name:"1060 💎 جوهرة",price:515,unit:1060,u:"جوهرة",b:"أفضل قيمة",bt:"val"}
       ],
-      level:[{id:"ff-lv-120",name:"120 💎 جوهرة",price:25},{id:"ff-lv-200",name:"200 💎 جوهرة",price:35},{id:"ff-lv-350",name:"350 💎 جوهرة",price:60,wide:true}],
-      member:[{id:"ff-mem-m",name:"عضوية شهرية (أكونت فقط)",price:400,wide:true},{id:"ff-mem-b",name:"البويا باس",price:50,wide:true,n:"الكمية المتاحة حالياً: 2 فقط",b:"باقي 2 فقط",bt:"warn"}]
+      level:[
+        {id:"ff-lv-120",name:"120 💎 جوهرة",price:25,maxQty:1,n:"تُشحن مرة واحدة فقط لكل حساب",b:"مرة واحدة",bt:"warn"},
+        {id:"ff-lv-200",name:"200 💎 جوهرة",price:35,maxQty:4,n:"حتى 4 مرات فقط لكل حساب (إذا لم تُشحن من قبل)",b:"حد أقصى 4",bt:"warn"},
+        {id:"ff-lv-350",name:"350 💎 جوهرة",price:60,wide:true,maxQty:1,n:"تُشحن مرة واحدة فقط لكل حساب",b:"مرة واحدة",bt:"warn"}
+      ],
+      member:[{id:"ff-mem-m",name:"عضوية شهرية (أكونت فقط)",price:400,wide:true},{id:"ff-mem-b",name:"البويا باس",price:50,wide:true,maxQty:2,n:"الكمية المتاحة حالياً: 2 فقط",b:"باقي 2 فقط",bt:"warn"}]
     }},
     pubg:{ title:"ببجي", unitLabel:"UC", idHint:"ID ببجي (أرقام فقط)", groups:{
       uc:[
@@ -940,7 +944,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
       coins:[
         {id:"ps-105",name:"105 🪙 كوين",price:55,unit:105,u:"كوين"},{id:"ps-315",name:"315 🪙 كوين",price:150,unit:315,u:"كوين"},
         {id:"ps-525",name:"525 🪙 كوين",price:235,unit:525,u:"كوين"},{id:"ps-1050",name:"1050 🪙 كوين",price:460,unit:1050,u:"كوين",b:"أفضل قيمة",bt:"val"},
-        {id:"ps-190",name:"عرض 190 🪙 كوين",price:55,wide:true,n:"مرة واحدة فقط لكل حساب ⚠️",b:"مرة لكل حساب",bt:"warn"}
+        {id:"ps-190",name:"عرض 190 🪙 كوين",price:55,wide:true,maxQty:1,n:"مرة واحدة فقط لكل حساب ⚠️",b:"مرة لكل حساب",bt:"warn"}
       ],
       players:[{id:"ps-pl-t",name:"لاعب تياجو 🔥",price:50,face:"تياجو"},{id:"ps-pl-h",name:"لاعب الحضري 🔥",price:35,face:"الحضري"}]
     }}
@@ -955,7 +959,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
   const load = (k, d) => { try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; }catch(e){ return d; } };
   const save = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 
-  let cart = load("ds3_cart", []), favs = load("ds3_favs", []), orders = load("ds3_orders", []), savedIds = load("ds3_ids", []);
+  let cart = load("ds3_cart", []).map(x => { const mx = (MAP[x.id] && MAP[x.id].maxQty) ? MAP[x.id].maxQty : 99; return Object.assign({}, x, {qty: Math.min(x.qty, mx)}); }), favs = load("ds3_favs", []), orders = load("ds3_orders", []), savedIds = load("ds3_ids", []);
   let theme = load("ds3_theme", "default"), soundOn = load("ds3_sound", true), cmp = [];
   let mode = "cart", single = null, currentCode = "", audioCtx = null;
 
@@ -1034,7 +1038,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
     $("cartBody").innerHTML = cart.length ? cart.map(x => `
       <div class="row-card">
         <div class="flex-b"><div><small style="color:var(--accent-2);font-weight:800">${x.gt}</small><div style="font-weight:800">${x.name}</div></div><button type="button" class="mini-btn" data-rm="${x.id}">✕</button></div>
-        <div class="flex-b"><div class="qty"><button type="button" data-q="-1" data-id="${x.id}">−</button><b>${x.qty}</b><button type="button" data-q="1" data-id="${x.id}">＋</button></div><b style="color:var(--gold)">${x.price*x.qty} ج</b></div>
+        <div class="flex-b"><div class="qty"><button type="button" data-q="-1" data-id="${x.id}">−</button><b>${x.qty}</b><button type="button" data-q="1" data-id="${x.id}"${(MAP[x.id]&&MAP[x.id].maxQty&&x.qty>=MAP[x.id].maxQty)?' disabled style="opacity:.35;cursor:not-allowed"':""}>＋</button></div><b style="color:var(--gold)">${x.price*x.qty} ج</b></div>${(MAP[x.id]&&MAP[x.id].maxQty)?`<small style="color:#fcd34d;font-size:.72rem">الحد الأقصى: ${MAP[x.id].maxQty} لكل حساب</small>`:""}
       </div>`).join("") : `<div style="text-align:center;padding:36px;color:var(--muted)">السلة فارغة حالياً</div>`;
     $("checkoutFromCart").disabled = !cart.length;
   }
@@ -1048,7 +1052,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
   $("closeCart").onclick = closeAll; $("backdrop").onclick = closeAll;
   $("clearCartBtn").onclick = () => { cart = []; saveCart(); toast("تم تفريغ السلة"); };
   $("cartBody").addEventListener("click", e => {
-    const q = e.target.closest("[data-q]"); if(q){ const f = cart.find(x => x.id === q.dataset.id); if(f){ f.qty += +q.dataset.q; if(f.qty<=0) cart = cart.filter(x=>x.id!==f.id); saveCart(); } }
+    const q = e.target.closest("[data-q]"); if(q){ const f = cart.find(x => x.id === q.dataset.id); if(f){ const delta = +q.dataset.q; const mx = (MAP[f.id] && MAP[f.id].maxQty) ? MAP[f.id].maxQty : 99; if(delta > 0 && f.qty >= mx){ toast(`الحد الأقصى لهذه الباقة ${mx} لكل حساب`); return; } f.qty += delta; if(f.qty<=0) cart = cart.filter(x=>x.id!==f.id); saveCart(); } }
     const rm = e.target.closest("[data-rm]"); if(rm){ cart = cart.filter(x => x.id !== rm.dataset.rm); saveCart(); }
   });
 
@@ -1113,8 +1117,10 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
     if(a){
       const it = MAP[a.dataset.add]; if(!it) return;
       const f = cart.find(x => x.id === it.id);
+      const mx = it.maxQty || 99;
+      if(f && f.qty >= mx){ toast(`الحد الأقصى لـ "${it.name}" هو ${mx} لكل حساب ⚠️`); return; }
       if(f) f.qty++; else cart.push({id:it.id,name:it.name,gt:it.gt,price:it.price,qty:1});
-      saveCart(); tick(680); toast(`تمت إضافة "${it.name}"`); return;
+      saveCart(); tick(680); toast(`تمت إضافة "${it.name}" إلى السلة`); return;
     }
     const fv = e.target.closest("[data-fav]");
     if(fv){
@@ -1193,13 +1199,13 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
   $("savedIdsBox").onclick = e => { const b = e.target.closest("[data-use-id]"); if(b){ $("pid").value = b.dataset.useId; toast("تم إدخال الـID ✅"); } };
   document.querySelectorAll("input[name=m]").forEach(r => r.onchange = syncPayMethod);
   $("checkoutFromCart").onclick = () => { if(!cart.length) return; mode = "cart"; currentCode = newCode(); closeAll(); renderCheckout(); location.hash = "checkout"; };
-  $("receiptFile").onchange = e => { const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = ev => { const i = $("receiptPreview"); i.src = ev.target.result; i.style.display = "block"; toast("تمت معاينة الصورة محلياً ✅"); }; r.readAsDataURL(f); };
+  
 
   function buildMsg(){
-    const pid = $("pid").value.trim(), s = $("psender").value.trim(), rf = $("pref").value.trim(), nt = $("pnote").value.trim();
+    const pid = $("pid").value.trim();
     const m = document.querySelector("input[name=m]:checked").value;
     const lines = activeItems().map(x => `- ${x.gt} | ${x.name}${x.qty>1?" × "+x.qty:""} = ${x.price*x.qty} ج`).join("\n");
-    return `طلب ${currentCode} - Dark Store\n${lines}\nالإجمالي: ${activeTotal()} ج\nID: ${pid}\nالدفع: ${m}${s?"\nالمرسل: "+s:""}${rf?"\nمرجع: "+rf:""}${nt?"\nملاحظة: "+nt:""}\nسأرسل لقطة شاشة التحويل.`;
+    return `طلب جديد (${currentCode}) - Dark Store\n${lines}\nالإجمالي: ${activeTotal()} ج\nID الحساب: ${pid}\nطريقة الدفع: ${m}\nسأرسل صورة التحويل الآن.`;
   }
   $("send").onclick = e => {
     const pid = $("pid").value.trim();
@@ -1210,7 +1216,66 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
     orders.unshift({ code:currentCode, date:new Date().toLocaleDateString("ar-EG"), total:activeTotal(), pid, method:document.querySelector("input[name=m]:checked").value, summary:activeItems().map(x=>x.name+(x.qty>1?" ×"+x.qty:"")).join(" + "), msg, status:"تم تجهيز الطلب" });
     orders = orders.slice(0, 30); save("ds3_orders", orders); toast("تم حفظ الطلب برقم " + currentCode);
   };
-  $("copyOrderMsg").onclick = () => { if(!$("pid").value.trim()){ $("err").textContent = "⚠️ اكتب الـID أولاً"; return; } copy(buildMsg(), "تم نسخ رسالة الطلب ✅"); };
+  // Netlify Function screenshot upload to Telegram Bot
+  let selectedReceipt = null;
+  const rfInput = $("receiptFile");
+  if(rfInput){
+    rfInput.onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      selectedReceipt = f;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = $("receiptPreview");
+        img.src = ev.target.result;
+        img.style.display = "block";
+        $("uploadStatus").style.color = "#4ade80";
+        $("uploadStatus").textContent = "تم اختيار الصورة ✅ اضغط زر الإرسال بالأسفل.";
+      };
+      r.readAsDataURL(f);
+    };
+  }
+  const upBtn = $("uploadTgBtn");
+  if(upBtn){
+    upBtn.onclick = async () => {
+      const pid = $("pid").value.trim();
+      const st = $("uploadStatus");
+      if(!pid){ st.style.color = "#fb7185"; st.textContent = "اكتب الـID أولاً قبل الإرسال."; $("pid").focus(); return; }
+      if(!selectedReceipt){ st.style.color = "#fb7185"; st.textContent = "اختر صورة التحويل أولاً."; return; }
+      upBtn.disabled = true;
+      st.style.color = "#fde68a";
+      st.textContent = "جاري إرسال الصورة...";
+      try{
+        const b64 = await new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(String(fr.result).split(",")[1] || "");
+          fr.onerror = rej;
+          fr.readAsDataURL(selectedReceipt);
+        });
+        const resp = await fetch("/.netlify/functions/upload", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            caption: buildMsg(),
+            photoBase64: b64,
+            mimeType: selectedReceipt.type || "image/jpeg",
+            fileName: selectedReceipt.name || "receipt.jpg"
+          })
+        });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+        st.style.color = "#4ade80";
+        st.textContent = "تم إرسال صورة التحويل بنجاح ✅ يمكنك الآن تأكيد الطلب على واتساب.";
+        toast("تم إرسال الصورة ✅");
+      }catch(err){
+        st.style.color = "#fb7185";
+        st.textContent = "تعذّر الإرسال التلقائي هنا — اضغط إرسال على واتساب وأرفق الصورة.";
+      }finally{
+        upBtn.disabled = false;
+      }
+    };
+  }
+
+    $("copyOrderMsg").onclick = () => { if(!$("pid").value.trim()){ $("err").textContent = "⚠️ اكتب الـID أولاً"; return; } copy(buildMsg(), "تم نسخ رسالة الطلب ✅"); };
 
   // PNG Invoice
   $("downloadInvoiceBtn").onclick = () => {
