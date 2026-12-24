@@ -1,5 +1,5 @@
 const CACHE = "dark-store-pwa-v1";
-const CORE = ["/Store/", "/Store/index.html", "/Store/manifest.webmanifest", "/Store/icons/icon-192.png", "/Store/icons/icon-512.png"];
+const CORE = ["/Store/", "/Store/index.html", "/Store/manifest.webmanifest", "/Store/icon-192.png", "/Store/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
