@@ -1252,7 +1252,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
             c.getContext("2d").drawImage(i,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg",0.8).split(",")[1]); };
           i.onerror = rej; i.src = u;
         });
-        const resp = await fetch("https://script.google.com/macros/s/AKfycbyZrglFFrMUKDDwnHn7PYKqr2GCXjVakff045-lSBFZNeXaZ634dTAs5kQb_Eg-fNV4/exec", {
+        const resp = await fetch("https://script.google.com/macros/s/AKfycbzKnueNTg5Siaool2QhpFDmPflh8lMBI3ncG_CskdpS5dhmUosAVWjMcBV4LHRSfhKJGg/exec", {
           method: "POST",
           body: JSON.stringify({ img: b64, order: ("ID: " + pid + "\n" + buildMsg()) })
         });
