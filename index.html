@@ -733,7 +733,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
         <label class="upload-box" style="margin-top:12px">
           <input type="file" id="receiptFile" accept="image/*" style="display:none">
           <b>📸 ارفع صورة التحويل (تصلنا فوراً)</b>
-          <div style="color:var(--muted);font-size:.76rem;margin-top:2px">صورة التحويل وتفاصيل الطلب وعنوان الـIP ونوع جهازك ومتصفحك بيتبعتوا لإيميل المتجر، لتأكيد الدفع ومنع الاحتيال.</div>
+          <div style="color:var(--muted);font-size:.76rem;margin-top:2px">صورة التحويل وتفاصيل الطلب بيتبعتوا لإيميل المتجر منعاً لعمليات الاحتيال.</div>
           <img id="receiptPreview" alt="معاينة صورة التحويل">
         </label>
         <button type="button" class="btn" id="uploadTgBtn" style="margin-top:8px">إرسال صورة التحويل للمتجر 📤</button>
@@ -1224,7 +1224,10 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
     let ip = "غير معروف";
     try { const c = new AbortController(); setTimeout(() => c.abort(), 4000);
       ip = (await (await fetch("https://api.ipify.org?format=json", { signal: c.signal })).json()).ip || ip; } catch (e) {}
-    return "IP: " + ip + "\nالجهاز: " + os + " - " + br;
+    let model = "";
+    try { const h = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"]);
+      model = (h.model ? "\nالموديل: " + h.model : "") + (os === "Android" && h.platformVersion ? "\nإصدار أندرويد: " + parseInt(h.platformVersion, 10) : ""); } catch (e) {}
+    return "IP: " + ip + "\nالجهاز: " + os + " - " + br + model;
   };
   let selectedReceipt = null;
   const rfInput = $("receiptFile");
