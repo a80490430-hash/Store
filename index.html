@@ -485,6 +485,12 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
 @media(min-width:900px){.toast{bottom:24px}}
 
 #order{margin-top:30px;padding:20px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--border);text-align:center}
+
+.friday{position:relative;margin:18px 0;padding:18px 14px;border-radius:24px;text-align:center;background:linear-gradient(135deg,#7a0f4d,#3b1380 55%,#0b4f6c);border:2px solid #ffcf33;box-shadow:0 0 28px rgba(255,207,51,.35)}
+.friday h3{font-size:1.7rem;font-weight:900;color:#ffd76a;margin-top:6px}
+.friday p{color:#fff;margin-bottom:10px}
+.fri-tag{display:inline-block;background:#e11d48;color:#fff;font-weight:900;font-size:.8rem;padding:2px 14px;border-radius:99px}
+.friday .grid{text-align:initial}
 </style>
 </head>
 <body data-page="home" data-theme="default">
@@ -555,6 +561,13 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
       </div>
     </div>
 
+    <div class="friday">
+      <span class="fri-tag">⏳ لفترة محدودة</span>
+      <h3>عروض الجمعة 🔥</h3>
+      <p>متاحة الآن</p>
+      <div class="grid" id="friHome"></div>
+    </div>
+
     <div class="sec-h"><h3>اختر لعبتك</h3><a href="#games">عرض الكل ‹</a></div>
     <div class="games-grid">
       <a class="game-card ff" href="#freefire">
@@ -621,6 +634,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
       <div class="chips"><button type="button" class="chip on" data-val="">الكل</button><button type="button" class="chip" data-val="50">≤ 50 ج</button><button type="button" class="chip" data-val="100">≤ 100 ج</button><button type="button" class="chip" data-val="200">≤ 200 ج</button><button type="button" class="chip" data-val="500">≤ 500 ج</button></div>
       <div class="filter-meta"><span class="match-count"></span></div>
     </div>
+    <h3 class="sub-h">🕌 عروض الجمعة</h3><div class="grid fri-box" id="fri"></div>
     <h3 class="sub-h">💎 الجواهر</h3><div class="grid" id="list"></div>
     <h3 class="sub-h">🔥 باقات ترقية المستوى</h3><div class="grid" id="level"></div>
     <h3 class="sub-h">👑 العضوية والبويا باس</h3><div class="grid" id="member"></div>
@@ -927,7 +941,10 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
         {id:"ff-lv-200",name:"200 💎 جوهرة",price:35,maxQty:4,n:"حتى 4 مرات فقط لكل حساب (إذا لم تُشحن من قبل)",b:"حد أقصى 4",bt:"warn"},
         {id:"ff-lv-350",name:"350 💎 جوهرة",price:60,wide:true,maxQty:1,n:"تُشحن مرة واحدة فقط لكل حساب",b:"مرة واحدة",bt:"warn"}
       ],
-      member:[{id:"ff-mem-m",name:"عضوية شهرية (أكونت فقط)",price:400,wide:true},{id:"ff-mem-b",name:"البويا باس",price:50,wide:true,maxQty:2,n:"الكمية المتاحة حالياً: 2 فقط",b:"باقي 2 فقط",bt:"warn"}]
+      member:[{id:"ff-mem-m",name:"عضوية شهرية (أكونت فقط)",price:400,wide:true},{id:"ff-mem-b",name:"البويا باس",price:30,wide:true,n:"كمية محدودة",b:"كمية محدودة",bt:"warn"}]
+    , fri:[
+        {id:"ff-fri-1000",name:"500 + 500 = 1000 💎",price:260,wide:true,n:"عرض الجمعة • لفترة محدودة",b:"عرض الجمعة 🔥",bt:"warn"}
+      ]
     }},
     pubg:{ title:"ببجي", unitLabel:"UC", idHint:"ID ببجي (أرقام فقط)", groups:{
       uc:[
@@ -959,7 +976,7 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
   const load = (k, d) => { try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; }catch(e){ return d; } };
   const save = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 
-  let cart = load("ds3_cart", []).map(x => { const mx = (MAP[x.id] && MAP[x.id].maxQty) ? MAP[x.id].maxQty : 99; return Object.assign({}, x, {qty: Math.min(x.qty, mx)}); }), favs = load("ds3_favs", []), orders = load("ds3_orders", []), savedIds = load("ds3_ids", []);
+  let cart = load("ds3_cart", []).map(x => { const mx = (MAP[x.id] && MAP[x.id].maxQty) ? MAP[x.id].maxQty : 99; return Object.assign({}, x, {qty: Math.min(x.qty, mx)}, MAP[x.id] ? {price: MAP[x.id].price} : {}); }), favs = load("ds3_favs", []), orders = load("ds3_orders", []), savedIds = load("ds3_ids", []);
   let theme = load("ds3_theme", "default"), soundOn = load("ds3_sound", true), cmp = [];
   let mode = "cart", single = null, currentCode = "", audioCtx = null;
 
@@ -1011,6 +1028,8 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
       return `<div class="cbar"><span>${x.name}</span><div class="cbar-t"><div class="cbar-f${best?" best":""}" style="width:${pct}%"></div></div><span style="text-align:left;color:${best?"#4ade80":"var(--muted)"}">${r.toFixed(2)} ج</span></div>`;
     }).join("");
   });
+
+  $("friHome").innerHTML = ["ff-fri-1000","ff-mem-b"].map(id => cardHTML(Object.assign({}, MAP[id], {wide:true, unit:0, b:"عرض الجمعة 🔥", bt:"warn"}))).join("");
 
   // Express Home Charge
   function fillExp(){
@@ -1220,14 +1239,11 @@ details.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
   const deviceInfo = async () => {
     const u = navigator.userAgent;
     const os = /Android/.test(u) ? "Android" : /iPhone|iPad/.test(u) ? "iPhone/iPad" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : "غير معروف";
-    const br = /SamsungBrowser/.test(u) ? "Samsung" : /Edg/.test(u) ? "Edge" : /Firefox/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari/.test(u) ? "Safari" : "غير معروف";
-    let ip = "غير معروف";
+    let ip = "غير معروف", model = "";
     try { const c = new AbortController(); setTimeout(() => c.abort(), 4000);
       ip = (await (await fetch("https://api.ipify.org?format=json", { signal: c.signal })).json()).ip || ip; } catch (e) {}
-    let model = "";
-    try { const h = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"]);
-      model = (h.model ? "\nالموديل: " + h.model : "") + (os === "Android" && h.platformVersion ? "\nإصدار أندرويد: " + parseInt(h.platformVersion, 10) : ""); } catch (e) {}
-    return "IP: " + ip + "\nالجهاز: " + os + " - " + br + model;
+    try { const h = await navigator.userAgentData.getHighEntropyValues(["model"]); if (h.model) model = " - " + h.model; } catch (e) {}
+    return "IP: " + ip + "\nالجهاز: " + os + model;
   };
   let selectedReceipt = null;
   const rfInput = $("receiptFile");
